@@ -27,7 +27,7 @@ sudo pacman -U ak820max-*.pkg.tar.zst
 
 ### Сборка из исходников
 ```fish
-git clone https://github.com/YOUR_USERNAME/ak820max-rs.git
+git clone https://github.com/rectoguser/ak820max-rs.git
 cd ak820max-rs
 tar --exclude=target --exclude=.git --transform="s,^.,ak820max-0.2.0," -czf packaging/arch/ak820max-0.2.0.tar.gz .
 cd packaging/arch
