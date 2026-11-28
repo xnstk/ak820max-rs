@@ -1,0 +1,8 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/ak820-proto",
+    "crates/ak820ctl",
+    "crates/ak820-gui",
+]
+

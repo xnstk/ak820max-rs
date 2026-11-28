@@ -1,0 +1,29 @@
+pkgname=ak820max
+pkgver=0.2.0
+pkgrel=1
+pkgdesc="Native Linux CLI and Wayland/X11 GUI configurator for AJAZZ AK820MAX Magnetic (0c45:80b1)"
+arch=("x86_64")
+license=("MIT")
+depends=("gcc-libs" "glibc" "systemd-libs" "libxkbcommon" "wayland" "libglvnd")
+makedepends=("cargo")
+options=("!lto")
+install=ak820max.install
+source=("$pkgname-$pkgver.tar.gz")
+sha256sums=("SKIP")
+
+build() {
+    cd "$srcdir/$pkgname-$pkgver"
+    export CARGO_TARGET_DIR=target
+    cargo build --release --locked
+}
+
+package() {
+    cd "$srcdir/$pkgname-$pkgver"
+    install -Dm755 target/release/ak820ctl "$pkgdir/usr/bin/ak820ctl"
+    install -Dm755 target/release/ak820-gui "$pkgdir/usr/bin/ak820-gui"
+    install -Dm644 packaging/arch/99-ajazz-ak820max.rules "$pkgdir/usr/lib/udev/rules.d/99-ajazz-ak820max.rules"
+    install -Dm644 packaging/arch/ak820-gui.desktop "$pkgdir/usr/share/applications/ak820-gui.desktop"
+    install -Dm644 crates/ak820-gui/assets/ak820-gui.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/ak820-gui.svg"
+    install -Dm644 crates/ak820-gui/assets/icon_128.png "$pkgdir/usr/share/icons/hicolor/128x128/apps/ak820-gui.png"
+}
+

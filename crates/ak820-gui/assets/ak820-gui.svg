@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e1c22"/>
+      <stop offset="100%" stop-color="#0d0d10"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff851b"/>
+      <stop offset="100%" stop-color="#ff5500"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="116" height="116" rx="24" fill="url(#bg)" stroke="url(#accent)" stroke-width="4"/>
+  <!-- Корпус 75% клавиатуры -->
+  <rect x="16" y="34" width="96" height="60" rx="8" fill="#2b1e16" stroke="#4a3528" stroke-width="2"/>
+  <!-- Верхний ряд + оранжевый Esc + крутилка -->
+  <rect x="21" y="40" width="11" height="9" rx="2" fill="url(#accent)"/>
+  <rect x="35" y="40" width="9" height="9" rx="2" fill="#32303a"/>
+  <rect x="46" y="40" width="9" height="9" rx="2" fill="#32303a"/>
+  <rect x="57" y="40" width="9" height="9" rx="2" fill="#32303a"/>
+  <rect x="68" y="40" width="9" height="9" rx="2" fill="#32303a"/>
+  <rect x="79" y="40" width="9" height="9" rx="2" fill="#32303a"/>
+  <circle cx="101" cy="44" r="5.5" fill="url(#accent)" stroke="#ffd0a8" stroke-width="1.2"/>
+  <!-- Ряд 2 + W -->
+  <rect x="21" y="52" width="13" height="9" rx="2" fill="#32303a"/>
+  <rect x="36" y="52" width="9" height="9" rx="2" fill="#32303a"/>
+  <rect x="47" y="52" width="10" height="9" rx="2" fill="url(#accent)"/>
+  <rect x="59" y="52" width="9" height="9" rx="2" fill="#32303a"/>
+  <rect x="70" y="52" width="9" height="9" rx="2" fill="#32303a"/>
+  <rect x="81" y="52" width="9" height="9" rx="2" fill="#32303a"/>
+  <rect x="92" y="52" width="14" height="9" rx="2" fill="#32303a"/>
+  <!-- Ряд 3 + ASD -->
+  <rect x="21" y="64" width="15" height="9" rx="2" fill="#32303a"/>
+  <rect x="38" y="64" width="10" height="9" rx="2" fill="url(#accent)"/>
+  <rect x="50" y="64" width="10" height="9" rx="2" fill="url(#accent)"/>
+  <rect x="62" y="64" width="10" height="9" rx="2" fill="url(#accent)"/>
+  <rect x="74" y="64" width="9" height="9" rx="2" fill="#32303a"/>
+  <rect x="85" y="64" width="21" height="9" rx="2" fill="#32303a"/>
+  <!-- Нижний ряд + Пробел -->
+  <rect x="21" y="76" width="12" height="9" rx="2" fill="#32303a"/>
+  <rect x="35" y="76" width="10" height="9" rx="2" fill="#32303a"/>
+  <rect x="47" y="76" width="33" height="9" rx="2" fill="#3e3b48"/>
+  <rect x="82" y="76" width="10" height="9" rx="2" fill="#32303a"/>
+  <rect x="94" y="76" width="12" height="9" rx="2" fill="#32303a"/>
+  <!-- Нижняя подсветка -->
+  <rect x="34" y="102" width="60" height="4" rx="2" fill="url(#accent)"/>
+</svg>

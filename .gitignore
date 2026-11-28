@@ -1,0 +1,9 @@
+/target/
+/packaging/arch/src/
+/packaging/arch/pkg/
+/packaging/arch/*.tar.gz
+/packaging/arch/*.pkg.tar.zst
+**/*.rs.bk
+SHA256SUMS.txt
+SHA256SUMS.txt
+SHA256SUMS.txt

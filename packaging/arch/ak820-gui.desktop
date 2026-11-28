@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=AJAZZ AK820MAX
+Comment=Native Wayland/X11 configurator for AJAZZ AK820MAX Magnetic
+Comment[ru]=Нативный конфигуратор для клавиатуры AJAZZ AK820MAX Magnetic
+Exec=/usr/bin/ak820-gui
+Icon=ak820-gui
+Terminal=false
+Type=Application
+Categories=Utility;HardwareSettings;
+StartupWMClass=ak820-gui
+
