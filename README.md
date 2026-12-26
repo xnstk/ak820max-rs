@@ -1,48 +1,22 @@
-# AJAZZ AK820MAX Linux Driver & Configurator (Rust)
+**English** | [Русский](README.ru.md)
 
-Нативный открытый конфигуратор, CLI-утилита и мини-компилятор профилей под Linux (Wayland / Hyprland / X11) для магнитной клавиатуры **AJAZZ AK820MAX Magnetic** (`0c45:80b1`).
+# AJAZZ AK820MAX Magnetic (Hall Effect) Linux Driver & Configurator
 
-> **Disclaimer:** проект создан в формате **вайбкодинга (vibecoding)** совместно с AI в ходе реверс-инжиниринга USB HID-протокола и отлажен на реальном железе (`0c45:80b1`, прошивка `v1.11`). Распространяется «как есть» под лицензией **MIT**.
+Native Rust driver, CLI (`ak820ctl`), profile compiler, and GPU GUI (`ak820-gui`) for the **AJAZZ AK820MAX Magnetic / HE** keyboard (`0c45:80b1`) on Linux (Wayland / Hyprland / X11) — no browser, no WebKit, no `libusb`, no Wine.
 
-## Что сделано
+## Supported Device
+- **USB HID:** `0c45:80b1` (`Usage Page 0xFF68`, tested on firmware `v1.11`)
 
-- **Реверс-инжиниринг протокола `0c45:80b1` (`Usage Page 0xFF68`):**
-  64-байтный транспорт `0xAA`/`0x55` напрямую поверх `/dev/hidraw*` (нарезка по 56 байт, ретраи, `poll`), матрица 82 клавиш, слои Main/Fn, RGB-режимы, магнитные триггеры, DKS/SOCD/RS/MT/TGL, макросы, калибровка и live-ход свитчей (`0x68`).
-- **`ak820-proto`** — чистая Rust-библиотека (без `libusb`, без браузера и WebKit).
-- **`ak820ctl`** — CLI (`info`, `settings`, `led`, `key-led`, `trigger`, `keymap`, `remap`, `live`, `calibrate`, `compile`, `apply`, `convert`, `profile`, `reset`).
-- **`ak820-gui`** — нативный GPU-GUI на `eframe`/`egui` (Wayland + X11) с SVG-иконками, HSV-колесом, живым ходом свитчей, калибровкой, редактором макросов и частотой опроса `1K–8K Hz`.
-- **Двойной формат конфигов + мини-компилятор:**
-  - `.conf` (`AK820BN1`) — скомпилированные 64-байтные HID-пакеты, применяются напрямую без прослоек (точно хранят монохромные цвета, RT и бинды).
-  - `.json` — официальный формат веб-драйвера AJAZZ через прослойку для обратной совместимости.
-  - Модальное окно выбора формата при экспорте + нативный XDG Desktop Portal диалог выбора файлов.
-- **Пакет для Arch Linux (`packaging/arch/PKGBUILD`):** системные `udev`-правила, логотип и `.desktop`-ярлык.
+## Features
+- **Hall Effect / Magnetic Switches:** per-key actuation, **Rapid Trigger (RT)**, **DKS**, **SOCD**, **RS**, **MT**, **TGL**, calibration, live switch travel (`0x68`)
+- **8K Hz Polling** (`1K-8K Hz`), 82-key matrix, Main/Fn layers, macro editor, RGB & per-key LED
+- **GPU GUI (`ak820-gui`):** `eframe/egui` (Wayland + X11), HSV wheel, SVG icons, XDG Desktop Portal picker
+- **CLI (`ak820ctl`):** `info`, `settings`, `led`, `key-led`, `trigger`, `keymap`, `remap`, `live`, `calibrate`, `compile`, `apply`, `convert`, `profile`, `reset`
+- **Dual Profile Format:** native compiled `.conf` (`AK820BN1`) + AJAZZ web driver `.json`
 
-## Установка на Arch Linux / EndeavourOS
+## Install
+- **Arch Linux:** `sudo pacman -U ak820max-*.pkg.tar.zst` (from Releases)
+- **Any Linux:** extract `ak820max-linux-x86_64.tar.gz` and run `sudo ./install.sh`
+- **Build:** `cargo build --release --locked`
 
-### Из готового релиза (`pacman`)
-Скачай `ak820max-*.pkg.tar.zst` со страницы **Releases** и установи:
-```fish
-sudo pacman -U ak820max-*.pkg.tar.zst
-```
-
-### Сборка из исходников
-```fish
-git clone https://github.com/rectoguser/ak820max-rs.git
-cd ak820max-rs
-tar --exclude=target --exclude=.git --transform="s,^.,ak820max-0.2.0," -czf packaging/arch/ak820max-0.2.0.tar.gz .
-cd packaging/arch
-makepkg -si
-```
-
-## Примеры CLI (`ak820ctl`)
-```fish
-ak820ctl info
-ak820ctl led --mode 15 --rgb 255,0,164 --bri 6
-ak820ctl trigger W,A,S,D --act 0.40 --rt true --press 0.10 --release 0.10
-ak820ctl live W,A,S,D,Space
-ak820ctl compile profile.json my.conf
-ak820ctl apply my.conf
-```
-
-## Лицензия
-[MIT](LICENSE)
+> MIT License. Tested on real hardware (`0c45:80b1`, firmware `v1.11`).

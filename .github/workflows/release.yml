@@ -1,0 +1,37 @@
+name: Release Build
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build-linux:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: sudo apt-get update && sudo apt-get install -y libxkbcommon-dev libwayland-dev libx11-dev libgl1-mesa-dev libxi-dev libxcb-randr0-dev pkg-config
+      - run: cargo build --release --locked
+      - name: Package tarball
+        run: |
+          D=dist/ak820max-linux-x86_64
+          mkdir -p "$D"
+          cp target/release/ak820ctl target/release/ak820-gui "$D/"
+          cp packaging/arch/99-ajazz-ak820max.rules packaging/arch/ak820-gui.desktop "$D/"
+          cat > "$D/install.sh" << "EOF"
+          #!/bin/sh
+          set -e
+          install -Dm755 ak820ctl /usr/local/bin/ak820ctl
+          install -Dm755 ak820-gui /usr/local/bin/ak820-gui
+          install -Dm644 ak820-gui.desktop /usr/share/applications/ak820-gui.desktop
+          install -Dm644 99-ajazz-ak820max.rules /etc/udev/rules.d/99-ajazz-ak820max.rules
+          udevadm control --reload-rules && udevadm trigger
+          echo "Installed ak820ctl and ak820-gui"
+          EOF
+          chmod +x "$D/install.sh"
+          tar -C dist -czf ak820max-linux-x86_64.tar.gz ak820max-linux-x86_64
+      - uses: softprops/action-gh-release@v2
+        if: startsWith(github.ref, "refs/tags/")
+        with:
+          files: ak820max-linux-x86_64.tar.gz
