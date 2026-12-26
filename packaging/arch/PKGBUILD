@@ -1,5 +1,5 @@
 pkgname=ak820max
-pkgver=0.2.0
+pkgver=0.2.1
 pkgrel=1
 pkgdesc="Native Linux CLI and Wayland/X11 GUI configurator for AJAZZ AK820MAX Magnetic (0c45:80b1)"
 arch=("x86_64")
@@ -9,7 +9,7 @@ makedepends=("cargo")
 options=("!lto")
 install=ak820max.install
 source=("$pkgname-$pkgver.tar.gz")
-sha256sums=("SKIP")
+sha256sums=('816f134d7e32ad1983d8b96a5f83a1815706ff44c6eaea380bf41483ca217e7a')
 
 build() {
     cd "$srcdir/$pkgname-$pkgver"
